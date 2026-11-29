@@ -25,7 +25,7 @@ Laras (23 Nov): P2 starts in a new chat, after P1 is clear.
 
 ## Final status (29 Nov 2026, end of lockhouse-22)
 
-**The agreed scope is complete.** The golden path (docs/PLAN.md §1.2) and every unit U0–U12 are built, committed and live: the musts, the coulds (U8 fake drop-in, U9 remove member, U10 recovery key) and the two units added in P7 (U11 stamp on QoreChain, U12 change readers). `npm test` 46/46 on GitHub Actions (29 Nov). The golden path ran on Prod in three Chrome profiles on 28 Nov and again in the demo recordings on 29 Nov.
+**The agreed scope is complete.** The golden path (docs/PLAN.md §1.2) and every unit U0–U12 are built, committed and live: the musts, the coulds (U8 fake drop-in, U9 remove member, U10 recovery key) and the two units added in P7 (U11 stamp on QoreChain, U12 change readers). `npm test` 47/47 on GitHub Actions (29 Nov). The golden path ran on Prod in three Chrome profiles on 28 Nov and again in the demo recordings on 29 Nov.
 
 **Links:**
 - App (Prod): https://lockhouse-qorechain.vercel.app
@@ -35,13 +35,15 @@ Laras (23 Nov): P2 starts in a new chat, after P1 is clear.
 
 **Submission:** all 11 steps in `internal/SUBMISSION-PREP.md` are done, and its rule checklist is all ticked.
 
-**What's live:** Prod runs the app code at c25d8da (deployed by hand 29 Nov, 17:40). Vercel is not connected to GitHub: pushes don't deploy (`vercel deploy --prod --yes` does, only with Laras's yes).
+**What's live:** Prod runs the app code at c25d8da (deployed by hand 29 Nov, 17:44). Vercel is not connected to GitHub: pushes don't deploy (`vercel deploy --prod --yes` does, only with Laras's yes).
 
 **Demo data on Prod:** Ayu's house with Ayu, Tari and Ratna, and 3 papers: "Where Our Papers Are Kept", "Family Card" (readers Ayu and Tari after the change) and one "Fake Drop-In (Simulation)" for Tari. Judges who play the thief steal these 3.
 
 **Known limits:** the full list is "Honest limits" in README.md. In short: the lock hides what's inside, not who, when, how big or the title; an opened paper stays on that device; it protects from now on, not past leaks; the member list lives on our server; the drill's Q-Day is pretend (and says so); QoreSeal is a draft before its outside review; testnet only. On the project page, Sign In With QoreChain stays "Declared": it makes no transaction, and the site only marks features Verified from transactions (FAQ, checked 29 Nov); the code uses QoreSign's own sign-in functions.
 
-**29 Nov (lockhouse-24), last check:** everything checked (code, live site, testnet, project page, video, GitHub). Fixed: README Try It steps (4dcc2f3); GitHub Website link + topics; the Drill now takes only the newest copies that fit in about 2.5 MB (Vercel refuses answers over 4.5 MB; big papers from judges would have broken it) and says how many the store holds; the Break In spinner no longer sticks on a bad answer; the Q-Day step skips a copy it can't read; Put In and Change Readers no longer blame a reader's card for every failure; Try Again in toasts uses the shared Button (`link`). `npm test` 47/47, build + check:build clean. Committed c25d8da; deployed to Prod 29 Nov 17:40 (Laras's yes); the live Drill checked in Chrome (3 stolen, 0 opened). GitHub Actions green on c25d8da; the run for 4dcc2f3 first failed because a local `npm test` ran at the same time on Staging, re-run green.
+**29 Nov (lockhouse-24), last check:** everything checked (code, live site, testnet, project page, video, GitHub). Fixed: README Try It steps (4dcc2f3); GitHub Website link + topics; the Drill now takes only the newest copies that fit in about 2.5 MB (Vercel refuses answers over 4.5 MB; big papers from judges would have broken it) and says how many the store holds; the Break In spinner no longer sticks on a bad answer; the Q-Day step skips a copy it can't read; Put In and Change Readers no longer blame a reader's card for every failure; Try Again in toasts uses the shared Button (`link`). `npm test` 47/47, build + check:build clean. Committed c25d8da; deployed to Prod 29 Nov 17:44 (Laras's yes); the live Drill checked in Chrome (3 stolen, 0 opened). GitHub Actions green on c25d8da; the run for 4dcc2f3 first failed because a local `npm test` ran at the same time on Staging, re-run green.
+
+**Keep-alive (29 Nov):** `.github/workflows/keep-alive.yml` opens the live `/api/drill` every 3 hours, because Supabase pauses free projects with little use over 7 days (judging 6–15 Dec). Also watch for a Supabase pausing email until 16 Dec. Remove the file after 16 Dec.
 
 **If there is time before 3 Dec (optional):** check the project page once more on 2 Dec (features still Verified, video plays); don't use the test accounts on Staging while GitHub Actions runs.
 

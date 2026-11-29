@@ -25,7 +25,7 @@ Every phase started in a new chat with a written handoff ([PROGRESS.md](PROGRESS
 
 - **Idea work:** asked the questions, explained the hackathon's rules and scoring in plain words, checked each idea against similar apps inside and outside the fest, built names from the person's own words, and wrote the final idea file and the first project page texts.
 - **Code:** the whole Next.js app: key handling, padlock registration on the testnet, Sign In With QoreChain, the house, locking and signing papers, opening and checking them, the Q-Day Drill (rebuilt in P7 as the thief's own page), removing members, the recovery key, a stamp on QoreChain for every paper, and Change Readers. Plus the database migrations.
-- **Tests:** 46 Vitest tests (unit tests and integration tests against the real testnet and a Staging database), the GitHub Actions job, and a script that checks no server secret ends up in the browser files.
+- **Tests:** 47 Vitest tests (unit tests and integration tests against the real testnet and a Staging database), the GitHub Actions job, and a script that checks no server secret ends up in the browser files.
 - **Research:** read the QoreSeal and QoreSign kits' type files and testnet examples before planning, instead of guessing their APIs. That found two things that shaped the plan: sign-in needs the padlock registered first, and QoreSeal has no "old lock only" mode. It also read the hackathon site's rules, FAQ and project list several times for changes.
 - **Ship:** set up the Vercel project (functions in Tokyo, next to the Prod database), copied the settings without printing secret values, ran the first two Prod migrations and compared Prod with Staging table by table, then walked the golden path on the live site in three Chrome profiles.
 - **Submission:** the README (live link, how to try it, testnet addresses, credits for every kit and library), a pitch outline mapped to the five judging criteria, the demo script and recording plan, three made-up sample papers for judges in `public/`, the project page texts, and this file. On the person's request it filled in the project page in Claude in Chrome (the person was signed in): kit and feature ticks, demo and video links, description, "How it's made" and the cover, then saved and checked the public page.
@@ -57,7 +57,7 @@ The person recorded 9 screen clips with OBS. The AI did the rest of the edit:
 
 ## How the AI's work was checked
 
-- Tests first for each unit, then the full suite before each commit (46/46 at the end), and the same suite on GitHub Actions after each push.
+- Tests first for each unit, then the full suite before each commit (47/47 at the end), and the same suite on GitHub Actions after each push.
 - Each unit's acceptance criteria were run in the browser and written into [docs/TESTS.md](docs/TESTS.md) with evidence (timings, network requests, screenshots).
 - Every page checked at 375 and 320 px wide for sideways scroll.
 - A secret scanner (gitleaks) runs before every commit; the build check searches the browser files for server secrets.
@@ -118,7 +118,7 @@ Others:
 | lockhouse-21 P7b, with a side chat | 28–29 Nov | README, a novelty check, project page ticks, pitch, demo script, recording plan |
 | lockhouse-22 P7b | 29 Nov | Video edit, 4K, thumbnail and cover, project page updates, sample papers, final PROGRESS |
 | lockhouse-23 P7b | 29 Nov | This file |
-| lockhouse-24 P7b | 29 Nov | A last check of the code, tests, live site, testnet accounts, project page, video and GitHub; README steps fixed |
+| lockhouse-24 P7b | 29 Nov | A last check of the code, tests, live site, testnet accounts, project page, video and GitHub; README steps fixed; the Drill takes only what fits in one download, four small fixes, deployed; a keep-alive job so the free database isn't paused during judging |
 | Other side chats | 24–27 Nov | Starting the dev server, a units status check, a novelty check |
 
 ## Tools

@@ -293,7 +293,7 @@ Covers: US-14, US-15      Screens: S-09      Depends on: U6      Est: 3h      Mo
 Rebuilt on 27 Nov (D-19). Built first (24 Nov) with an old lock of our own and members giving their old keys; Laras found that confusing (a family member "helping" the thief, and a page that looked staged), so the drill is now the Thief's own page.
 
 - AC-7.1 Given anyone, signed in or not, when they open the Drill (only linked from Welcome: Play the Thief), then it shows the stranger's header (no member name, no family menu) and "Simulation" at all times. No family page links to it.
-- AC-7.2 Given Break In and Steal Everything, then the page downloads every stored copy (`GET /api/drill`: id, locked copy, date; no title, names or readers) and says how many and how big.
+- AC-7.2 Given Break In and Steal Everything, then the page downloads the stored copies, newest first, as many as fit in about 2.5 MB (`GET /api/drill`: id, locked copy, date, plus how many the store holds; no title, names or readers) and says how many and how big.
 - AC-7.3 Given Try to Open Them, then each copy is tried with QoreSeal `open` and the Thief's own keys, all refuse, and the page shows one real copy's scrambled text and "You opened 0 of {n}".
 - AC-7.4 Given It's Q-Day: Try Again, then the old lock (X25519) shows as broken, labelled Simulation; each copy is read (`parseEnvelope`) and still carries ML-KEM-1024; the page ends "You stole {n} papers. You opened 0."
 - AC-7.5 Given the drill ran, when a member opens their papers, then they still open (the drill only reads copies).

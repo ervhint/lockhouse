@@ -18,7 +18,6 @@ describe("/api/drill", () => {
     const { copies, total } = JSON.parse(text);
     const { count } = await db().from("items").select("id", { count: "exact", head: true });
     expect(total).toBe(count);
-    expect(copies.length).toBeGreaterThan(0);
     expect(copies.length).toBeLessThanOrEqual(total);
     expect(text.length).toBeLessThan(4 * 1024 * 1024);
     for (const c of copies) expect(Object.keys(c).sort()).toEqual(["date", "envelope", "id"]);
