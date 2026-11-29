@@ -116,7 +116,7 @@ Others:
 | lockhouse-19 P7a | 27 Nov | U12 Change Readers, faster stamp check, layout fixes |
 | lockhouse-20 P7b | 27–28 Nov | Deploy, Prod database, live golden path, project page texts, notes rebuilt |
 | lockhouse-21 P7b, with a side chat | 28–29 Nov | README, a novelty check, project page ticks, pitch, demo script, recording plan |
-| lockhouse-22 P7b | 29 Nov | Video edit, 4K, thumbnail and cover, project page updates, sample papers |
+| lockhouse-22 P7b | 29 Nov | Video edit, 4K, thumbnail and cover, project page updates, sample papers, final PROGRESS |
 | lockhouse-23 P7b | 29 Nov | This file |
 | Other side chats | 24–27 Nov | Starting the dev server, a units status check, a novelty check |
 

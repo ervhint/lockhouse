@@ -1,10 +1,10 @@
 # PROGRESS
 Hackathon: QoreChain Build Before Q-Day · Deadline: 2026-12-03 06:59 WIB (Laras's target: build done end of 2026-11-26) · Track: web3 (Diana testnet, no contract)
 Workflow: HACKATHON-WORKFLOW-V16.md (from 2026-11-23, end of lockhouse-03; same phases and gates as V15, plus rule 27: values are {placeholders}, examples never become copy)
-Phase: P7b Ship. **Live: https://lockhouse-qorechain.vercel.app** (Prod, 28 Nov) · Last gate passed: **G6** (Laras: "let's do it", 27 Nov) · **Video: https://youtu.be/SzRbQZcDzq4** (29 Nov, lockhouse-22; on the project page with the final texts and cover) · Next: steps 8, 9 and 11 in internal/SUBMISSION-PREP.md · Waiting for user: no
+Phase: **P7b Ship: done (29 Nov). The agreed scope is complete.** **Live: https://lockhouse-qorechain.vercel.app** (Prod) · **Video: https://youtu.be/SzRbQZcDzq4** · Last gate passed: **G6** (Laras: "let's do it", 27 Nov) · Next: nothing required before the deadline (see "Final status") · Waiting for user: no
 Golden path: docs/PLAN.md §1.2 · Units: U0–U12 all built     App: live on Vercel (Prod); localhost and Preview use Staging
 Accounts: GitHub https://github.com/ervhint/lockhouse (public) · Supabase org `ervhint` · Staging ref `egtxrdfhmtdiujdiywkm` (Singapore) · Prod ref `htghbmdautdpgzalysko` (Tokyo, live since 28 Nov) · Vercel team `ervhint`, project `lockhouse-qorechain` (functions in Tokyo `hnd1`)
-Could, if time allows: recovery key (Laras, 2026-11-23).
+Could, if time allows: recovery key (Laras, 2026-11-23). Built (U10).
 Laras (23 Nov): P2 starts in a new chat, after P1 is clear.
 
 | Build phase | Unit | Status | Tests | Notes |
@@ -21,8 +21,27 @@ Laras (23 Nov): P2 starts in a new chat, after P1 is clear.
 | F Coulds | U9 remove member | committed | T-9.1 ✅ | `npm test` 36/36; build + check:build clean. Migration `20261124040000_u9_remove_member.sql` applied to Staging with the Supabase tool. Ratna removed and added back in Chrome; Staging is as before (Ayu, Tari, Ratna in Ayu's house) |
 | F Coulds | U10 recovery key | committed | T-10.1 ✅ | `npm test` 40/40; build + check:build clean. Migration `20261124050000_u10_recovery_key.sql` applied to Staging with the Supabase tool. Ayu's house on Staging now has a recovery key made by Ayu (words in internal/demo/recovery-words.txt, gitignored) and one paper locked to it ("Recovery Test Note", Ayu only) |
 | G Added in P7 | U11 stamp a paper on QoreChain | committed (8dddb13) | T-11.1–11.5 ✅ | Added by Laras 26 Nov ("A is good, make it another unit"; if the stamp fails, nothing is saved). `npm test` 44/44; build + check:build clean. Migration `20261126000000_u11_stamp.sql` applied to Staging with the Supabase tool. Chrome as Tari at 1366 and 375 (frames). Staging now has "Stamp Test Note" (Tari, for Tari and Ayu, stamped) |
-| G Added in P7 | U12 change readers (sender only) | built, not committed | T-12.1–12.4, 12.6, 12.7 ✅ · T-12.5 🟡 | Added by Laras 27 Nov (D-22). `npm test` 46/46. Migration `20261127010000_u12_changed_at.sql` (column + update grant limited to the replaced columns) applied to Staging with the Supabase tool. Chrome as Tari at 1366 + 320/375 frames. `npm run build` not run (dev server holds `.next`); GitHub Actions builds on push |
-| G Added in P7 | U12 change who can open a paper | planned | T-12.1–12.7 ⬜ | Added by Laras 27 Nov ("i want to have the version that can add and remove"). Only the person who put a paper in can change its readers (Laras chose it, D-22). PLAN §4 U12 has the build notes, AC-12.1–12.8 and tests |
+| G Added in P7 | U12 change readers (sender only) | committed (95c586f) | T-12.1–12.4, 12.6, 12.7 ✅ · T-12.5 🟡 | Added by Laras 27 Nov ("i want to have the version that can add and remove"; only the person who put a paper in, D-22). `npm test` 46/46. Migration `20261127010000_u12_changed_at.sql` applied to Staging, then Prod (28 Nov). Seen working on Prod in the demo video (clip 06) |
+
+## Final status (29 Nov 2026, end of lockhouse-22)
+
+**The agreed scope is complete.** The golden path (docs/PLAN.md §1.2) and every unit U0–U12 are built, committed and live: the musts, the coulds (U8 fake drop-in, U9 remove member, U10 recovery key) and the two units added in P7 (U11 stamp on QoreChain, U12 change readers). `npm test` 46/46 on GitHub Actions (29 Nov). The golden path ran on Prod in three Chrome profiles on 28 Nov and again in the demo recordings on 29 Nov.
+
+**Links:**
+- App (Prod): https://lockhouse-qorechain.vercel.app
+- Video (YouTube, unlisted, 4K, 2:36): https://youtu.be/SzRbQZcDzq4
+- Repo: https://github.com/ervhint/lockhouse
+- Project page: https://build.qorechain.io/p/lockhouse (final Description and How it's made, cover, video, demo link, 3 testnet addresses, kits and features ticked, AI-Native, Regional: Indonesia)
+
+**Submission:** all 11 steps in `internal/SUBMISSION-PREP.md` are done, and its rule checklist is all ticked.
+
+**What's live:** Prod runs the app code at 1801ac5 (deployed by hand 28 Nov, 12:49). Every commit since is docs or sample files only (README, PROGRESS, AI_USAGE, `public/sample-*.svg`), so nothing needs a new deploy. Vercel is not connected to GitHub: pushes don't deploy (`vercel deploy --prod --yes` does, only with Laras's yes).
+
+**Demo data on Prod:** Ayu's house with Ayu, Tari and Ratna, and 3 papers: "Where Our Papers Are Kept", "Family Card" (readers Ayu and Tari after the change) and one "Fake Drop-In (Simulation)" for Tari. Judges who play the thief steal these 3.
+
+**Known limits:** the full list is "Honest limits" in README.md. In short: the lock hides what's inside, not who, when, how big or the title; an opened paper stays on that device; it protects from now on, not past leaks; the member list lives on our server; the drill's Q-Day is pretend (and says so); QoreSeal is a draft before its outside review; testnet only. On the project page, Sign In With QoreChain stays "Declared": it makes no transaction, and the site only marks features Verified from transactions (FAQ, checked 29 Nov); the code uses QoreSign's own sign-in functions.
+
+**If there is time before 3 Dec (optional):** check the project page once more on 2 Dec (features still Verified, video plays); don't use the test accounts on Staging while GitHub Actions runs.
 
 Done 2026-11-23: copied the four qorechain files into internal/ and HACKATHON-WORKFLOW-V14.md here; saved handoff §5–6 to memory; checked QoreSeal/QoreSign run in a browser (docs/PLAN.md §1.5); wrote docs/PLAN.md §1.
 Done 2026-11-23 (lockhouse-02): AGENTS.md + CLAUDE.md written (git, .gitignore and the gitleaks hook were already set up); FigJam board with 19 stories and the page flow; docs/DESIGN.md (stories table, 10 screens, states). `/setup-matt-pocock-skills` run by hand (it can only be started by Laras, so it was missed at first): local Markdown tracker, single-context glossary, no triage labels (triage skill not installed); docs/agents/ + "Agent skills" block in AGENTS.md.
@@ -162,3 +181,9 @@ Dev server: runs in a Terminal tab with `npm.cmd run dev` (PowerShell blocks npm
 **Done 28 Nov (lockhouse-21):** README updated and pushed (a6cfd52: live link, Try It, the 3 testnet addresses, full credits; GitHub Actions 46/46). Hackathon site re-checked: rules, prizes and scoring unchanged; 228 projects, none a family house. Project page: the 3 addresses added (Laras), kits QoreSeal + QoreSign and 4 features ticked, demo link saved (Claude in Chrome, Laras's request). Sign In With QoreChain shows "Declared": check again 29 Nov. Steps renumbered in internal/SUBMISSION-PREP.md (AI_USAGE.md is now step 9; step 8 is the sample for judges). Step 3 pitch (internal/PITCH.md) and step 4 demo script (internal/video/DEMO-SCRIPT.md, Laras: ok) done.
 
 **Next:** step 5 + 6 in internal/SUBMISSION-PREP.md: Laras records clips 01–04 (internal/video/RECORDING-PLAN.md), Laras makes the fake drop-in with one console line as Tari (steps in RECORDING-PLAN), records 05–08, then Claude edits the video. Before that, on 29 Nov: Sign In check ("Don't forget" list).
+
+## Handoff 2026-11-29 (end of chat lockhouse-22-P7b-video-edit)
+
+**Done 29 Nov (lockhouse-22):** the demo video (step 6): voice samples (Jessica picked), edit in HyperFrames from Laras's clips, captions, click marks, music, the recent-incident card, 4K render, uploaded by Laras to https://youtu.be/SzRbQZcDzq4. Thumbnail and cover (step 7). Project page updated in Claude in Chrome at Laras's request (Description with the incident, How it's made, cover, video link). Three made-up sample papers for judges in `public/` + README line (step 8, 72f6a80). AI_USAGE.md covers every chat (step 9, written in lockhouse-23, pushed as dced696). This final status (step 11). The video project and tools: `herk-edit-kit/video-projects/lockhouse-demo/` (outside the repo).
+
+**Next:** nothing required. See "Final status" at the top.
