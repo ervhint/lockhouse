@@ -22,6 +22,7 @@ Built for QoreChain's **Build Before Q-Day** hackathon (Encrypted Apps). It runs
 3. Press **Register My Padlock**. This puts your public padlock on the test chain (two small transactions). The page then shows your `qor1` address.
 4. Sign in. In the first profile, press **Add Someone** and paste the second person's `qor1` address.
 5. Press **Put In a Paper**, pick a file or write a note, and tick the second person.
+   No paper handy? Use one of the made-up samples in this repo, so you never put a real paper into a test app: [family card](public/sample-family-card.svg), [ID card](public/sample-id-card.svg), [birth certificate](public/sample-birth-certificate.svg) (open one, then press **Download raw file**). Put in more than one to see the list grow.
 6. In the second profile, open it. You see "Signature Checked on QoreChain" and "Stamped on QoreChain · {date}".
 
 To look at a stamp yourself, press its link: the explorer opens on Mainnet, so switch it to **Testnet** at the top.

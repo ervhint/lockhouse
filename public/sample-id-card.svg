@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 404" font-family="system-ui, sans-serif">
+  <rect width="640" height="404" rx="24" fill="#f1f4ec"/>
+  <rect x="0" y="0" width="640" height="72" rx="24" fill="#b7cfa3"/>
+  <rect x="0" y="48" width="640" height="24" fill="#b7cfa3"/>
+  <text x="32" y="46" font-size="24" font-weight="600" fill="#2f3a26">Sample ID Card</text>
+  <text x="608" y="46" font-size="16" fill="#2f3a26" text-anchor="end">Made Up for the Demo</text>
+  <g fill="#d9e5cf">
+    <rect x="32" y="100" width="300" height="22" rx="11"/>
+    <rect x="32" y="146" width="240" height="16" rx="8"/>
+    <rect x="32" y="178" width="280" height="16" rx="8"/>
+    <rect x="32" y="210" width="200" height="16" rx="8"/>
+    <rect x="32" y="242" width="260" height="16" rx="8"/>
+    <rect x="32" y="274" width="220" height="16" rx="8"/>
+  </g>
+  <rect x="448" y="100" width="160" height="200" rx="12" fill="#d9e5cf"/>
+  <circle cx="528" cy="170" r="36" fill="#b7cfa3"/>
+  <rect x="480" y="222" width="96" height="56" rx="28" fill="#b7cfa3"/>
+  <text x="32" y="364" font-size="18" font-weight="600" fill="#b0452f">SIMULATION · NOT A REAL PAPER</text>
+</svg>
