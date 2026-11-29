@@ -15,15 +15,16 @@ Built for QoreChain's **Build Before Q-Day** hackathon (Encrypted Apps). It runs
 
 **In one minute, no account:** open the [live demo](https://lockhouse-qorechain.vercel.app) and press **Play the Thief**. You break in, steal every locked copy and try to open them. Then Q-Day comes, and they still don't open.
 
-**The whole thing (about 10 minutes):** you need two people, so use two browser profiles (or two devices). Each profile is one person, and both do steps 1 to 3.
+**The whole thing (about 10 minutes):** you need two people, so use two browser profiles (or two devices). Each profile is one person, and both do steps 1 to 4.
 
-1. Press **Make Your Keys**. Write down the 24 secret words.
-2. Get free test QOR at the [faucet](https://dashboard.qorechain.io/faucet) (it asks you to sign in there). Test QOR is play money for the test network; it pays the small network fees.
-3. Press **Register My Padlock**. This puts your public padlock on the test chain (two small transactions). The page then shows your `qor1` address.
-4. Sign in. In the first profile, press **Add Someone** and paste the second person's `qor1` address.
-5. Press **Put In a Paper**, pick a file or write a note, and tick the second person.
+1. Press **Get Started**, then **Make My Keys**. Type your name and press **Make My Keys** again. Write down the 24 secret words, tick the box and press **Continue**.
+2. The next page says **Not Enough Test QOR** and shows your `qor1` address. Press **Copy Address**, then **Open the Faucet**, and get free test QOR on the [faucet page](https://dashboard.qorechain.io/faucet) (it asks you to sign in). Back in Lockhouse, press **Check Again**. Test QOR is play money for the test network; it pays the small network fees.
+3. Press **Register My Padlock**, then **Approve Both in This Browser**. This puts your signing key and your public padlock on the test chain (two small transactions). When both are confirmed, press **Continue**.
+4. Press **Sign In as {your name}**. You are now in your own house.
+5. In the first profile, press **Add Someone** and paste the second person's `qor1` address (it is on their House page, with a copy button).
+6. Press **Put In a Paper**, pick a file or write a note, and tick the second person.
    No paper handy? Use one of the made-up samples in this repo, so you never put a real paper into a test app: [family card](public/sample-family-card.svg), [ID card](public/sample-id-card.svg), [birth certificate](public/sample-birth-certificate.svg) (open one, then press **Download raw file**). Put in more than one to see the list grow.
-6. In the second profile, open it. You see "Signature Checked on QoreChain" and "Stamped on QoreChain · {date}".
+7. In the second profile, open the paper from the House page. You see "Signature Checked on QoreChain" and "Stamped on QoreChain · {date}".
 
 To look at a stamp yourself, press its link: the explorer opens on Mainnet, so switch it to **Testnet** at the top.
 

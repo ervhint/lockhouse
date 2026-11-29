@@ -29,7 +29,7 @@ Laras (23 Nov): P2 starts in a new chat, after P1 is clear.
 
 **Links:**
 - App (Prod): https://lockhouse-qorechain.vercel.app
-- Video (YouTube, unlisted, 4K, 2:36): https://youtu.be/SzRbQZcDzq4
+- Video (YouTube, public, 4K, 2:36): https://youtu.be/SzRbQZcDzq4
 - Repo: https://github.com/ervhint/lockhouse
 - Project page: https://build.qorechain.io/p/lockhouse (final Description and How it's made, cover, video, demo link, 3 testnet addresses, kits and features ticked, AI-Native, Regional: Indonesia)
 

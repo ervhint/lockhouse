@@ -87,7 +87,7 @@ Others:
 - The security pass found that opened SVG pictures were shown in a way that could let a crafted picture run code on the site. It was fixed before deploy.
 - During the smoke test, it removed a House button as part of an option the person had not picked. The person asked why, and it was put back.
 - The first pitch outline opened with the product, not the person's own problem. The person caught it.
-- Caught by the AI itself: a test run left made-up rows on Staging, a test that passed only because it read nothing, a FigJam diagram whose arrows broke, two voice IDs that did not exist, hidden cards and overlaps in the video scenes, and a cover whose text was cut off by the project page's wide banner (re-made and uploaded again).
+- Caught by the AI itself: a test run left made-up rows on Staging, a test that passed only because it read nothing, a FigJam diagram whose arrows broke, two voice IDs that did not exist, hidden cards and overlaps in the video scenes, a cover whose text was cut off by the project page's wide banner (re-made and uploaded again), and, in a last check, README steps that named a page title instead of its buttons.
 
 ## Tool limits
 
@@ -118,6 +118,7 @@ Others:
 | lockhouse-21 P7b, with a side chat | 28–29 Nov | README, a novelty check, project page ticks, pitch, demo script, recording plan |
 | lockhouse-22 P7b | 29 Nov | Video edit, 4K, thumbnail and cover, project page updates, sample papers, final PROGRESS |
 | lockhouse-23 P7b | 29 Nov | This file |
+| lockhouse-24 P7b | 29 Nov | A last check of the code, tests, live site, testnet accounts, project page, video and GitHub; README steps fixed |
 | Other side chats | 24–27 Nov | Starting the dev server, a units status check, a novelty check |
 
 ## Tools
