@@ -4,16 +4,16 @@
 
 [![Built on QoreChain](https://build.qorechain.io/badge/lockhouse.svg)](https://build.qorechain.io/p/lockhouse)
 
-Lockhouse is a house for your family's important papers. Everything you put in is locked on your own device first, for you and the people you pick, with a lock that quantum computers can't break. The locked copies can sit anywhere: a stranger's copy opens nothing, today or after Q-Day.
+Lockhouse is a house for your family's important papers. Whatever you put in is locked on your own device first, for you and the people you pick, with a lock quantum computers can't break. So the locked copies can sit anywhere: if a stranger gets one, it opens nothing, today or after Q-Day.
 
-Built for QoreChain's **Build Before Q-Day** hackathon (Encrypted Apps). It runs on QoreChain's test network (`qorechain-diana`), never mainnet.
+I built it for QoreChain's **Build Before Q-Day** hackathon (Encrypted Apps). It runs on QoreChain's test network (`qorechain-diana`), never on mainnet.
 
 - **Live demo: https://lockhouse-qorechain.vercel.app** (QoreChain testnet)
 - **Demo video: https://youtu.be/SzRbQZcDzq4** (2:36)
 
 ## Try it
 
-**In one minute, no account:** open the [live demo](https://lockhouse-qorechain.vercel.app) and press **Play the Thief**. You break in, steal every locked copy and try to open them. Then Q-Day comes, and they still don't open.
+**In one minute, no account:** open the [live demo](https://lockhouse-qorechain.vercel.app) and press **Play the Thief**. You break in, steal the locked copies and try to open them. Then Q-Day comes, and they still don't open.
 
 **The whole thing (about 10 minutes):** you need two people, so use two browser profiles (or two devices). Each profile is one person, and both do steps 1 to 4.
 
@@ -40,13 +40,15 @@ The three accounts in the demo video. Each one registered its padlock and signin
 
 Look them up at [explore.qore.network](https://explore.qore.network) (switch to Testnet first).
 
-## The problem
+## Why I built it
 
-Photos of ID cards and family papers sit in chats, phone galleries and cloud backups. Anyone who gets a copy can read it. And copies locked the old way (with today's padlocks) will open once a big enough quantum computer exists. That day is called **Q-Day**.
+I live in Indonesia, where our data leaks again and again. Most of us have become *pasrah* about it: we just give up. Meanwhile, photos of ID cards and family papers sit in chats, phone galleries and cloud backups, and anyone who gets a copy can read them. Copies locked the old way (with today's padlocks) have a second problem: they will open once a big enough quantum computer exists. That day is called **Q-Day**.
+
+I wanted one place where it doesn't matter if someone steals a copy. For me, the point is to protect my peace.
 
 ## What it does
 
-The rule: **this is a house, not everyone can enter.**
+It started from one rule: **this is a house, and not everyone can enter.**
 
 1. **Make your keys.** 24 secret words, made in your browser. They never leave it.
 2. **Register your padlock.** Your public ML-KEM-1024 key (the padlock) goes into QoreChain's public phone book, next to your ML-DSA-87 signing key. A **signed card** ties both to your address, so nobody can slip in a fake padlock for you.
@@ -54,7 +56,7 @@ The rule: **this is a house, not everyone can enter.**
 4. **Build the house.** Add the people you trust by their `qor1` address. Their card is checked against the chain first.
 5. **Put in a paper.** Pick a file or write a note, tick who can open it. It is locked on your device (ML-KEM-1024 + X25519, one locked copy for all readers), signed with your key, and **stamped on QoreChain** before anything is sent. The server only ever stores the locked copy.
 6. **Open it.** A reader's browser checks the sender's signature and the paper's stamp on chain, then opens the copy. A paper with a signature that doesn't check out is shown blurred, with "Signature Not Proven". The stamp shows when the paper was put in ("Stamped on QoreChain · {date}"), or "Not Stamped", or "Stamp Doesn't Match".
-7. **The Q-Day Drill (Simulation).** Anyone can play the thief, no account needed: **Play the Thief** on the Welcome page. Break in and steal every stored copy, try to open them (QoreSeal really refuses each one), then wait for Q-Day: the old lock (X25519) breaks, and still nothing opens, because every copy also carries ML-KEM-1024. It ends "You stole {n} papers. You opened 0."
+7. **The Q-Day Drill (Simulation).** Anyone can play the thief, no account needed: **Play the Thief** on the Welcome page. Break in and steal the stored copies, try to open them (QoreSeal really refuses each one), then wait for Q-Day: the old lock (X25519) breaks, and still nothing opens, because every copy also carries ML-KEM-1024. It ends "You stole {n} papers. You opened 0."
 
 Also built: **change readers** (the person who put a paper in can add or remove who can open it: their browser locks the same paper again for the new list, signs it and stamps it again), remove someone from the house, a Papers page with search (title words and sender), a fake drop-in (a pretend hacked server slips in a paper it can't sign; no button in the app, used for the video and the tests), and a **recovery key** for the house (a second set of 24 words, kept on paper, that is one more reader of every paper put in after it was made).
 
@@ -107,7 +109,7 @@ npm run dev                         # http://localhost:3000
 
 ## Honest limits
 
-What Lockhouse does not do, in plain words:
+What Lockhouse does not do. I'd rather you hear it from me than find out yourself:
 
 - **The lock hides what's inside, not the rest.** Who sent something to whom, when, how big it is, and the title are not hidden. Titles are seen by everyone in the house.
 - **Once someone opens a paper, it's on their device.** That's why the house is only for people you trust.
@@ -141,6 +143,8 @@ Checked on 24 Nov 2026 with Claude Code (`/code-review` and a manual pass over e
 - **Checked, nothing found:** no secret in the git history (gitleaks, all commits) or in the browser files (`check:build`); `npm audit` 0 for production packages; every member route checks the session and the house; the chain pass-through only reaches a fixed list of testnet paths; the database is closed to the public Supabase API.
 - **Left open (see Honest limits):** the server holds the member list; no rate limits; the chain pass-through forwards any signed testnet transaction.
 
+Checked again on 29 Nov 2026 (`/code-review` of the code added since: the stamp, Change Readers, the new Drill, Papers): one real problem, the Drill's answer could pass Vercel's 4.5 MB limit once big papers are stored, and four small ones. All fixed and live.
+
 ## Credits
 
 **QoreChain**
@@ -165,7 +169,7 @@ Hosted on [Vercel](https://vercel.com).
 
 ## Team
 
-Solo build by [ervhint](https://github.com/ervhint), with Claude Code. How AI was used: [AI_USAGE.md](AI_USAGE.md).
+I built this alone ([ervhint](https://github.com/ervhint)), with Claude Code. How I used AI, mistakes included: [AI_USAGE.md](AI_USAGE.md).
 
 ## License
 

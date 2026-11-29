@@ -118,7 +118,7 @@ Others:
 | lockhouse-21 P7b, with a side chat | 28–29 Nov | README, a novelty check, project page ticks, pitch, demo script, recording plan |
 | lockhouse-22 P7b | 29 Nov | Video edit, 4K, thumbnail and cover, project page updates, sample papers, final PROGRESS |
 | lockhouse-23 P7b | 29 Nov | This file |
-| lockhouse-24 P7b | 29 Nov | A last check of the code, tests, live site, testnet accounts, project page, video and GitHub; README steps fixed; the Drill takes only what fits in one download, four small fixes, deployed; a keep-alive job so the free database isn't paused during judging |
+| lockhouse-24 P7b | 29 Nov | A last check of the code, tests, live site, testnet accounts, project page, video and GitHub; README steps fixed; the Drill takes only what fits in one download, four small fixes, deployed; a keep-alive job so the free database isn't paused during judging; the project page and README story parts rewritten in the person's voice, from their own words |
 | Other side chats | 24–27 Nov | Starting the dev server, a units status check, a novelty check |
 
 ## Tools
