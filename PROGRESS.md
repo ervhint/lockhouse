@@ -1,7 +1,7 @@
 # PROGRESS
 Hackathon: QoreChain Build Before Q-Day · Deadline: 2026-12-03 06:59 WIB (Laras's target: build done end of 2026-11-26) · Track: web3 (Diana testnet, no contract)
 Workflow: HACKATHON-WORKFLOW-V16.md (from 2026-11-23, end of lockhouse-03; same phases and gates as V15, plus rule 27: values are {placeholders}, examples never become copy)
-Phase: P7b Ship. **Live: https://lockhouse-qorechain.vercel.app** (Prod, 28 Nov) · Last gate passed: **G6** (Laras: "let's do it", 27 Nov) · Next: the steps in internal/SUBMISSION-PREP.md · Waiting for user: yes (Laras records the video clips)
+Phase: P7b Ship. **Live: https://lockhouse-qorechain.vercel.app** (Prod, 28 Nov) · Last gate passed: **G6** (Laras: "let's do it", 27 Nov) · **Video: https://youtu.be/SzRbQZcDzq4** (29 Nov, lockhouse-22; on the project page with the final texts and cover) · Next: steps 8, 9 and 11 in internal/SUBMISSION-PREP.md · Waiting for user: no
 Golden path: docs/PLAN.md §1.2 · Units: U0–U12 all built     App: live on Vercel (Prod); localhost and Preview use Staging
 Accounts: GitHub https://github.com/ervhint/lockhouse (public) · Supabase org `ervhint` · Staging ref `egtxrdfhmtdiujdiywkm` (Singapore) · Prod ref `htghbmdautdpgzalysko` (Tokyo, live since 28 Nov) · Vercel team `ervhint`, project `lockhouse-qorechain` (functions in Tokyo `hnd1`)
 Could, if time allows: recovery key (Laras, 2026-11-23).

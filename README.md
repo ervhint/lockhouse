@@ -9,7 +9,7 @@ Lockhouse is a house for your family's important papers. Everything you put in i
 Built for QoreChain's **Build Before Q-Day** hackathon (Encrypted Apps). It runs on QoreChain's test network (`qorechain-diana`), never mainnet.
 
 - **Live demo: https://lockhouse-qorechain.vercel.app** (QoreChain testnet)
-- Demo video: _added at submission_
+- **Demo video: https://youtu.be/SzRbQZcDzq4** (2:36)
 
 ## Try it
 
