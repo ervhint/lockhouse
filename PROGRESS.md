@@ -41,6 +41,8 @@ Laras (23 Nov): P2 starts in a new chat, after P1 is clear.
 
 **Known limits:** the full list is "Honest limits" in README.md. In short: the lock hides what's inside, not who, when, how big or the title; an opened paper stays on that device; it protects from now on, not past leaks; the member list lives on our server; the drill's Q-Day is pretend (and says so); QoreSeal is a draft before its outside review; testnet only. On the project page, Sign In With QoreChain stays "Declared": it makes no transaction, and the site only marks features Verified from transactions (FAQ, checked 29 Nov); the code uses QoreSign's own sign-in functions.
 
+**29 Nov (lockhouse-24), last check:** everything checked (code, live site, testnet, project page, video, GitHub). Fixed: README Try It steps (4dcc2f3); GitHub Website link + topics; the Drill now takes only the newest copies that fit in about 2.5 MB (Vercel refuses answers over 4.5 MB; big papers from judges would have broken it) and says how many the store holds; the Break In spinner no longer sticks on a bad answer; the Q-Day step skips a copy it can't read; Put In and Change Readers no longer blame a reader's card for every failure; Try Again in toasts uses the shared Button (`link`). `npm test` 47/47, build + check:build clean. Needs a Prod deploy to go live.
+
 **If there is time before 3 Dec (optional):** check the project page once more on 2 Dec (features still Verified, video plays); don't use the test accounts on Staging while GitHub Actions runs.
 
 Done 2026-11-23: copied the four qorechain files into internal/ and HACKATHON-WORKFLOW-V14.md here; saved handoff §5–6 to memory; checked QoreSeal/QoreSign run in a browser (docs/PLAN.md §1.5); wrote docs/PLAN.md §1.

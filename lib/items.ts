@@ -14,6 +14,12 @@ export type Paper = { name: string; type: string; bytes: Uint8Array };
 export type Item = { id: string; title: string; envelope: string; signature: MessageSignature; readers: string[]; stamp?: string };
 
 export const MAX_FILE = 2 * 1024 * 1024; // NF-4
+
+/** The ids of the newest rows (newest first in `rows`) whose sizes add up to `cap` bytes or less; a row too big to fit is skipped. */
+export function fitNewest(rows: { id: string; size: number | null }[], cap: number) {
+  let used = 0;
+  return rows.filter((r) => (used + (r.size ?? 0) <= cap ? (used += r.size ?? 0, true) : false)).map((r) => r.id);
+}
 export const MAX_TITLE = 80;
 export const NOTE = { name: "Note", type: "text/plain" };
 
@@ -102,15 +108,21 @@ export async function lockSignStamp(a: { keys: Keys; house: { id: string; member
   } catch {
     throw new Error("The house's recovery key didn't check out on QoreChain, so nothing was locked or sent. Try again in a moment.");
   }
-  let item: Item;
+  let copy: Awaited<ReturnType<typeof lockCopy>>;
   try {
     performance.mark("lock-start");
-    const copy = await lockCopy(a.paper, a.cards, a.rest, extra, a.id);
+    copy = await lockCopy(a.paper, a.cards, a.rest, extra, a.id);
     console.info(`Locked for ${a.cards.length} readers in ${Math.round(performance.measure("lock", "lock-start").duration)} ms (card checks included)`);
-    await a.onStep("signing");
+  } catch (e) {
+    if ((e as { code?: string }).code === "NETWORK_UNAVAILABLE") throw new Error("Can't reach QoreChain to check the readers' cards, so nothing was locked or sent. Try again.");
+    throw new Error("A reader's signed card didn't check out on QoreChain, so nothing was locked or sent. Try again; if it keeps failing, ask them to sign in again to renew their card.");
+  }
+  await a.onStep("signing");
+  let item: Item;
+  try {
     item = { ...copy, title: a.title, signature: await signItem(a.keys, a.house.id, copy.id, a.title, copy.envelope) };
   } catch {
-    throw new Error("A reader's signed card didn't check out on QoreChain, so nothing was locked or sent. Try again; if it keeps failing, ask them to sign in again to renew their card.");
+    throw new Error("Couldn't sign it with your key, so nothing was sent. Try again.");
   }
   await a.onStep("stamping");
   try { // the stamp goes on chain before saving: if it fails, nothing is saved (AC-11.2, D-17)

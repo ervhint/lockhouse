@@ -64,7 +64,7 @@ Next.js (App Router) + TypeScript + Tailwind · BFF in Route Handlers / Server A
 
 ## Shared components
 
-- Button · `components/Button.tsx` · the one button (primary/secondary/ghost/danger, `loading`, `href` makes it a link, `newTab` for other sites; `aria-label` works on both). Minimum height, so a label that wraps on a phone gets room (override with `min-h-…!`)
+- Button · `components/Button.tsx` · the one button (primary/secondary/ghost/danger, `link` for a link-looking action inside text such as Try Again in a toast, `loading`, `href` makes it a link, `newTab` for other sites; `aria-label` works on both). Minimum height, so a label that wraps on a phone gets room (override with `min-h-…!`)
 - Input · `components/Input.tsx` · text field, textarea (`multiline`), dropdown (`options`) and file field with label, hint, error
 - Checkbox · `components/Checkbox.tsx` · checkbox row (reader picker, confirmations); `radio` makes it a radio row (File or Note on Put In)
 - Panel · `components/Panel.tsx` · the one card surface

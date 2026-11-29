@@ -126,6 +126,7 @@ What Lockhouse does not do, in plain words:
 - **Names are what each person types.** They are not unique; the address next to each name is what counts.
 - **Any member can add someone whose own house is empty,** without asking them first.
 - **The drill is pretend, and says so.** The steal and the failed opening are real (the store is public, and QoreSeal refuses each copy). Only Q-Day is pretend: no one can break X25519 today, and members' old keys never leave their devices, so the page shows the old lock as broken and then reads that each copy still carries ML-KEM-1024. Test T-0.3 does the real check: a reader's X25519 key without their ML-KEM-1024 key doesn't open a copy.
+- **The drill takes the newest papers that fit in one download** (about 2.5 MB of locked copies; Vercel refuses bigger answers). With more stored, it says how many the store holds and how many you stole. Opening papers with the recovery words has the same limit on one download.
 - **The fake drop-in is real data.** It stores a marked paper ("Fake Drop-In (Simulation)") in your house list. The app has no button for it; it is made through its route for the video and the tests.
 - **QoreSeal is a draft.** QoreChain calls it a draft until an outside review before version 1.0.
 - **It runs on QoreChain's test network.** The explorer link opens on Mainnet; switch it to Testnet at the top.

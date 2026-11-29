@@ -148,7 +148,7 @@ export default function ReadersForm({ id }: { id: string }) {
         <Toast key={failed.round} tone="bad">
           <span className="flex flex-wrap items-center gap-x-3 gap-y-2">{failed.message}
             {/* Sends the same locked copy again (AC-12.4). */}
-            <button type="button" autoFocus onClick={() => send(failed.item)} className="font-medium underline">Try Again</button>
+            <Button variant="link" autoFocus onClick={() => send(failed.item)}>Try Again</Button>
           </span>
         </Toast>
       )}

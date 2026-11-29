@@ -147,7 +147,7 @@ export default function PutInForm() {
         <Toast key={`bad${failed.round}`} tone="bad">
           <span className="flex flex-wrap items-center gap-x-3 gap-y-2">{failed.message}
             {/* Sends the same locked copy again: no need to pick the file again (AC-5.6). */}
-            <button type="button" autoFocus onClick={() => send(failed.item)} className="font-medium underline">Try Again</button>
+            <Button variant="link" autoFocus onClick={() => send(failed.item)}>Try Again</Button>
           </span>
         </Toast>
       )}

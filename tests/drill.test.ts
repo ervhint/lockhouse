@@ -6,16 +6,28 @@ import { SESSION, seal as sealCookie } from "../lib/session";
 import { GET as drillRoute } from "../app/api/drill/route";
 import { POST as fakeRoute } from "../app/api/drill/fake/route";
 import { GET as itemRoute } from "../app/api/items/[id]/route";
-import { openItem } from "../lib/items";
+import { fitNewest, openItem } from "../lib/items";
 import { REST } from "../lib/settings";
 
 describe("/api/drill", () => {
   // T-7.1 (route): every stored copy, with no title, names or readers
-  it("lists every stored copy with only its id, locked copy and date", async () => {
-    const { copies } = await (await drillRoute()).json();
+  // The newest copies that fit in one answer (Vercel refuses answers over 4.5 MB), and how many the store holds
+  it("lists the newest stored copies that fit, with only id, locked copy and date, and the total", async () => {
+    const res = await drillRoute();
+    const text = await res.text();
+    const { copies, total } = JSON.parse(text);
     const { count } = await db().from("items").select("id", { count: "exact", head: true });
-    expect(copies.length).toBe(count);
+    expect(total).toBe(count);
+    expect(copies.length).toBeGreaterThan(0);
+    expect(copies.length).toBeLessThanOrEqual(total);
+    expect(text.length).toBeLessThan(4 * 1024 * 1024);
     for (const c of copies) expect(Object.keys(c).sort()).toEqual(["date", "envelope", "id"]);
+  });
+
+  it("keeps the newest rows that fit and skips one too big", () => {
+    const rows = [{ id: "a", size: 2 }, { id: "b", size: 5 }, { id: "c", size: 3 }, { id: "d", size: null }];
+    expect(fitNewest(rows, 5)).toEqual(["a", "c", "d"]);
+    expect(fitNewest(rows, 10)).toEqual(["a", "b", "c", "d"]);
   });
 });
 

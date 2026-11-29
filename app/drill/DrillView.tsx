@@ -19,6 +19,7 @@ export default function DrillView() {
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [copies, setCopies] = useState<Copy[]>([]);
+  const [total, setTotal] = useState(0);
   const [opened, setOpened] = useState(0);
   const [withMlkem, setWithMlkem] = useState(0);
   const latest = useRef<HTMLHeadingElement>(null);
@@ -27,8 +28,8 @@ export default function DrillView() {
   const steal = async () => {
     setBusy(true);
     setProblem(null);
-    const res = await fetch("/api/drill", { cache: "no-store" }).catch(() => null);
-    if (res?.ok) { setCopies((await res.json()).copies); setStep(1); }
+    const loot = await fetch("/api/drill", { cache: "no-store" }).then((r) => r.ok ? r.json() : null).catch(() => null);
+    if (loot) { setCopies(loot.copies); setTotal(loot.total); setStep(1); }
     else setProblem("The break-in failed: the store didn't answer. Check your connection, then try again.");
     setBusy(false);
   };
@@ -43,7 +44,9 @@ export default function DrillView() {
   };
 
   const qday = () => {
-    setWithMlkem(copies.filter((c) => ["hybrid", "mlkem"].includes(parseEnvelope(envelopeFromText(c.envelope)).mode)).length);
+    setWithMlkem(copies.filter((c) => {
+      try { return ["hybrid", "mlkem"].includes(parseEnvelope(envelopeFromText(c.envelope)).mode); } catch { return true; } // unreadable: opens for no one
+    }).length);
     setStep(3);
   };
 
@@ -70,7 +73,9 @@ export default function DrillView() {
         {step < 1
           ? <><p className="text-muted">Lockhouse&apos;s server holds every family&apos;s papers. Get in and take them all.</p>
               <Button onClick={steal} loading={busy} full>{busy ? "Stealing" : "Break In and Steal Everything"}</Button></>
-          : <p>You broke into Lockhouse&apos;s server and stole every paper stored there, from every house: <b className="font-medium">{papers(copies.length)}</b> ({bytes(size)}). If your house has papers, yours are in this pile too.</p>}
+          : total > copies.length
+            ? <p>You broke into Lockhouse&apos;s server. It holds {papers(total)} from every house, and you stole the newest <b className="font-medium">{papers(copies.length)}</b> ({bytes(size)}): all that fit in your bag. If your house has papers, they may be in this pile.</p>
+            : <p>You broke into Lockhouse&apos;s server and stole every paper stored there, from every house: <b className="font-medium">{papers(copies.length)}</b> ({bytes(size)}). If your house has papers, yours are in this pile too.</p>}
         {problem && <p role="alert" className="text-danger">{problem}</p>}
       </Panel>
 
