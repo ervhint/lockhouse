@@ -156,3 +156,9 @@ Dev server: runs in a Terminal tab with `npm.cmd run dev` (PowerShell blocks npm
 **Chrome profiles now (Claude in Chrome device ids):** Browser 3 `673ac17c` (main profile) = **Ayu** · Browser 2 `551c78cd` (was the Thief) = **Tari** · Browser 1 `89ad0dfb` (was Ayu) = **Ratna**. All three restored on the live site by Laras (she types the words; Claude may not type secret words on a non-localhost site). The old Ratna profile `910a9efd` isn't connected.
 
 **What's left:** the 10 steps in `internal/SUBMISSION-PREP.md` (Laras, 28 Nov: the list lives there, not here). Read it next, then continue with the first step not ticked.
+
+## Handoff 2026-11-28 (2) (end of chat lockhouse-21-P7b; next chat lockhouse-22)
+
+**Done 28 Nov (lockhouse-21):** README updated and pushed (a6cfd52: live link, Try It, the 3 testnet addresses, full credits; GitHub Actions 46/46). Hackathon site re-checked: rules, prizes and scoring unchanged; 228 projects, none a family house. Project page: the 3 addresses added (Laras), kits QoreSeal + QoreSign and 4 features ticked, demo link saved (Claude in Chrome, Laras's request). Sign In With QoreChain shows "Declared": check again 29 Nov. Steps renumbered in internal/SUBMISSION-PREP.md (AI_USAGE.md is now step 9; step 8 is the sample for judges). Step 3 pitch (internal/PITCH.md) and step 4 demo script (internal/video/DEMO-SCRIPT.md, Laras: ok) done.
+
+**Next:** step 5 + 6 in internal/SUBMISSION-PREP.md: Laras records clips 01–04 (internal/video/RECORDING-PLAN.md), Laras makes the fake drop-in with one console line as Tari (steps in RECORDING-PLAN), records 05–08, then Claude edits the video. Before that, on 29 Nov: Sign In check ("Don't forget" list).
